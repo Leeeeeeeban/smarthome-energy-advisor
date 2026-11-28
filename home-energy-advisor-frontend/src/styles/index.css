@@ -1,0 +1,100 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+    @apply bg-neutral-50 text-neutral-900 antialiased selection:bg-primary-200 selection:text-neutral-900;
+  }
+  :root {
+    color-scheme: light;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+  h1 {
+    @apply text-4xl md:text-5xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50;
+  }
+  h2 {
+    @apply text-2xl md:text-3xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50;
+  }
+  h3 {
+    @apply text-xl md:text-2xl font-semibold tracking-tight text-neutral-900 dark:text-neutral-50;
+  }
+  p {
+    @apply text-neutral-600 dark:text-neutral-300 leading-relaxed;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white dark:bg-neutral-900 rounded-xl shadow-card border border-neutral-200/70 dark:border-neutral-800 p-6;
+  }
+  
+  .btn-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    color: white;
+    font-weight: 600;
+    padding: 0.625rem 1rem;
+    border-radius: 0.75rem;
+    transition: filter 0.2s ease, transform 0.1s ease;
+    box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.45);
+  }
+  
+  .btn-primary:hover {
+    filter: brightness(1.05);
+  }
+  .btn-primary:active { transform: translateY(1px); }
+  
+  .btn-secondary {
+    background-color: #f8fafc;
+    color: #334155;
+    font-weight: 600;
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.75rem;
+    transition: background-color 0.2s ease;
+    border: 1px solid #e2e8f0;
+  }
+  
+  .btn-secondary:hover {
+    background-color: #eef2f7;
+  }
+  
+  .input-field {
+    width: 100%;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    outline: none;
+    background-color: #fff;
+    @apply dark:bg-neutral-950 dark:border-neutral-800 text-neutral-900 dark:text-neutral-100;
+  }
+  
+  .input-field:focus {
+    outline: 2px solid #60a5fa;
+    outline-offset: 2px;
+    border-color: transparent;
+  }
+
+  .section-title {
+    @apply text-2xl font-semibold text-neutral-900 dark:text-neutral-50;
+  }
+
+  .section-subtitle {
+    @apply text-neutral-600 dark:text-neutral-300;
+  }
+
+  .glass {
+    @apply bg-white/70 dark:bg-neutral-900/60 backdrop-blur supports-[backdrop-filter]:bg-white/50 supports-[backdrop-filter]:dark:bg-neutral-900/50 shadow-glass;
+  }
+}
+
+@layer utilities {
+  .focus-ring {
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-neutral-900 rounded-lg;
+  }
+  .elevate {
+    @apply shadow-card transition-shadow duration-300 hover:shadow-lg;
+  }
+}

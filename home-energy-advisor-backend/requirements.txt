@@ -1,0 +1,8 @@
+Flask
+python-dotenv
+pandas
+Flask-Cors
+Flask-Bcrypt
+Flask-JWT-Extended
+groq
+firebase-admin
